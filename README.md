@@ -9,7 +9,7 @@ The pinned snapshot includes `react-native-best-practices`, `react-navigation`, 
 From the root of the repository where you want the agent installed, run:
 
 ```sh
-git clone --depth 1 https://github.com/formal-coder/react-native-copilot-agent.git /tmp/react-native-copilot-agent && /tmp/react-native-copilot-agent/install.sh
+git clone --depth 1 https://github.com/HtSpChakradharCholleti/react-native-copilot-agent.git /tmp/react-native-copilot-agent && /tmp/react-native-copilot-agent/install.sh
 ```
 
 The installer copies the agent, vendored skills, provenance, and Callstack license. It does not download upstream skills. Existing target files cause a clear failure without making changes; to intentionally replace matching files, run `/tmp/react-native-copilot-agent/install.sh --force`.
