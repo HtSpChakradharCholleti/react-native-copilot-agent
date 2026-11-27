@@ -1,8 +1,8 @@
 # React Native Helper
 
-React Native Helper is a user-invocable GitHub Copilot custom agent for general React Native development. It inspects the project and task, then uses the relevant vendored guidance; it is an agent, **not a skill**. Callstack Agent Skills are the capabilities available to it.
+React Native Helper is a user-invocable GitHub Copilot custom agent for general React Native development. It inspects the project and task, then uses the relevant vendored guidance; it is an agent, **not a skill**. The pinned Callstack Agent Skills and selected complementary Agent Skills are capabilities available to it.
 
-The pinned snapshot includes `react-native-best-practices`, `react-navigation`, `react-native-tv-best-practices`, `create-react-native-library`, `upgrading-react-native`, `github-actions`, `assess-react-native-migration`, `react-native-brownfield-migration`, and `writing-user-docs`. General test and device work follows the target project's existing setup; no standalone device-automation skill is bundled.
+The pinned Callstack snapshot includes `react-native-best-practices`, `react-navigation`, `react-native-tv-best-practices`, `create-react-native-library`, `upgrading-react-native`, `github-actions`, `assess-react-native-migration`, `react-native-brownfield-migration`, and `writing-user-docs`. Selected complementary snapshots add `react-native-engineering` for everyday UI work, `expo-platform-engineering` for Expo/native boundaries, `react-native-testing` for test design, and `mobile-app-qa-proof` for validation evidence. Test runners and device-automation tools are not bundled; use the target project's existing setup.
 
 ## Install
 
@@ -23,7 +23,7 @@ In GitHub Copilot Chat, select **React Native Helper** from the custom agent pic
 ```text
 .github/
   agents/react-native-helper.agent.md  # Copilot custom agent
-  skills/                              # Pinned Callstack skill snapshot, provenance, and license
+  skills/                              # Pinned Callstack and selected skill snapshots, provenance, and licenses
 install.sh                             # Conflict-safe local installer
 ```
 
