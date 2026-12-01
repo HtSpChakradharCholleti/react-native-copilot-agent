@@ -16,17 +16,17 @@ git clone --depth 1 https://github.com/HtSpChakradharCholleti/react-native-copil
 
 The installer copies the custom agent and vendored skills into `.github/agents/` and `.github/skills/` in the current repository. It does not download upstream skills. Existing target files cause a clear failure without making changes; to intentionally replace matching files, run `/tmp/react-native-copilot-agent/install.sh --force`.
 
-### Install skills globally for personal use
+### Install React Native Helper globally for personal use
 
-To install all vendored skills for your local Copilot CLI across repositories, run:
+To use React Native Helper across your local workspaces in Copilot Chat, run:
 
 ```sh
 /tmp/react-native-copilot-agent/install.sh --global
 ```
 
-This installs the skills in `~/.copilot/skills/` without installing the custom agent. Use `--force` to replace existing skill files. Copilot also supports personal skills under `~/.agents/skills/`; this installer uses `~/.copilot/skills/`.
+This installs the custom agent in `~/.copilot/agents/` and its vendored skills in `~/.copilot/skills/`. Use `--force` to replace existing files.
 
-React Native Helper's instructions refer to `.github/skills/`, so install the helper with the project-specific method above when you want to use it; globally installed skills alone do not satisfy those paths.
+To install it only in one repository, use the project-specific method above. The agent can read skills from either installation location.
 
 ## Use
 

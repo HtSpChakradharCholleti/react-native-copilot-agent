@@ -24,6 +24,7 @@ agent_source="$source_dir/.github/agents/react-native-helper.agent.md"
 skills_source="$source_dir/.github/skills"
 if [ "$global_install" -eq 1 ]; then
   destination=${HOME:?HOME must be set for a global installation}
+  agent_target="$destination/.copilot/agents/react-native-helper.agent.md"
   skills_target="$destination/.copilot/skills"
 else
   destination=$(pwd -P)
@@ -33,7 +34,7 @@ fi
 
 if [ "$force" -eq 0 ]; then
   conflict=0
-  if [ "$global_install" -eq 0 ] && { [ -e "$agent_target" ] || [ -L "$agent_target" ]; }; then
+  if [ -e "$agent_target" ] || [ -L "$agent_target" ]; then
     printf 'Conflict: %s already exists (use --force to overwrite).\n' "$agent_target" >&2
     conflict=1
   fi
@@ -51,19 +52,15 @@ if [ "$force" -eq 0 ]; then
   fi
 fi
 
-if [ "$global_install" -eq 1 ]; then
-  mkdir -p "$skills_target"
-else
-  mkdir -p "$destination/.github/agents" "$skills_target"
-  cp "$agent_source" "$agent_target"
-fi
+mkdir -p "$(dirname "$agent_target")" "$skills_target"
+cp "$agent_source" "$agent_target"
 for skill_source in "$skills_source"/*; do
   [ -e "$skill_source" ] || continue
   cp -R "$skill_source" "$skills_target/"
 done
 
 if [ "$global_install" -eq 1 ]; then
-  printf 'Installed vendored skills into %s\n' "$skills_target"
+  printf 'Installed React Native Helper and vendored skills into %s\n' "$destination/.copilot"
 else
   printf 'Installed React Native Helper and vendored skills into %s\n' "$destination"
 fi
