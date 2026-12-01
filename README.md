@@ -6,13 +6,21 @@ The pinned Callstack snapshot includes `react-native-best-practices`, `react-nav
 
 ## Install
 
-From the root of the repository where you want the agent installed, run:
+### Install React Native Helper in one repository
+
+From the root of the repository where you want to use the helper, run:
 
 ```sh
 git clone --depth 1 https://github.com/HtSpChakradharCholleti/react-native-copilot-agent.git /tmp/react-native-copilot-agent && /tmp/react-native-copilot-agent/install.sh
 ```
 
-The installer copies the agent, vendored skills, provenance, and Callstack license. It does not download upstream skills. Existing target files cause a clear failure without making changes; to intentionally replace matching files, run `/tmp/react-native-copilot-agent/install.sh --force`.
+The installer copies the custom agent and vendored skills into `.github/agents/` and `.github/skills/` in the current repository. It does not download upstream skills. Existing target files cause a clear failure without making changes; to intentionally replace matching files, run `/tmp/react-native-copilot-agent/install.sh --force`.
+
+### Install skills for personal use
+
+Copilot also supports personal skills shared across your local repositories. Put each skill directory under `~/.copilot/skills/` or `~/.agents/skills/`; for example, `~/.copilot/skills/react-native-engineering/SKILL.md`. Copy the skill directories you want from this repository's `.github/skills/`, keeping their supporting files alongside `SKILL.md`.
+
+The installer above does not install personal skills. React Native Helper's instructions refer to `.github/skills/`, so install the helper with the project-specific method above when you want to use it; personal skills alone do not satisfy those paths.
 
 ## Use
 
