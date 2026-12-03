@@ -2,15 +2,17 @@
 set -eu
 
 usage() {
-  printf 'Usage: %s [--global] [--force]\n' "$0" >&2
+  printf 'Usage: %s [--global] [--force] | %s --uninstall --global\n' "$0" "$0" >&2
 }
 
 force=0
 global_install=0
+uninstall=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --force) force=1 ;;
     --global) global_install=1 ;;
+    --uninstall) uninstall=1 ;;
     *)
       usage
       exit 2
@@ -18,6 +20,11 @@ while [ "$#" -gt 0 ]; do
   esac
   shift
 done
+
+if [ "$uninstall" -eq 1 ] && { [ "$global_install" -ne 1 ] || [ "$force" -eq 1 ]; }; then
+  usage
+  exit 2
+fi
 
 source_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)
 agent_source="$source_dir/.github/agents/react-native-helper.agent.md"
@@ -30,6 +37,16 @@ else
   destination=$(pwd -P)
   agent_target="$destination/.github/agents/react-native-helper.agent.md"
   skills_target="$destination/.github/skills"
+fi
+
+if [ "$uninstall" -eq 1 ]; then
+  rm -f "$agent_target"
+  for skill_source in "$skills_source"/*; do
+    [ -e "$skill_source" ] || continue
+    rm -rf "$skills_target/$(basename "$skill_source")"
+  done
+  printf 'Removed React Native Helper and vendored skills from %s/.copilot\n' "$destination"
+  exit 0
 fi
 
 if [ "$force" -eq 0 ]; then
