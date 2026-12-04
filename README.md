@@ -11,29 +11,32 @@ The pinned Callstack snapshot includes `react-native-best-practices`, `react-nav
 From the root of the repository where you want to use the helper, run:
 
 ```sh
-git clone --depth 1 https://github.com/HtSpChakradharCholleti/react-native-copilot-agent.git /tmp/react-native-copilot-agent && /tmp/react-native-copilot-agent/install.sh
+installer=$(curl -fsSL https://raw.githubusercontent.com/HtSpChakradharCholleti/react-native-copilot-agent/main/install.sh) &&
+  printf '%s\n' "$installer" | sh -s -- --fetch
 ```
 
-The installer copies the custom agent and vendored skills into `.github/agents/` and `.github/skills/` in the current repository. It does not download upstream skills. Existing target files cause a clear failure without making changes; to intentionally replace matching files, run `/tmp/react-native-copilot-agent/install.sh --force`.
+The installer copies the custom agent and vendored skills into `.github/agents/` and `.github/skills/` in the current repository. It does not download upstream skills. The temporary clone is removed when the command exits. Existing target files cause a clear failure without making changes; to intentionally replace matching files, add `--force` to the installer command.
 
 ### Install React Native Helper globally for personal use
 
 To use React Native Helper across your local workspaces in Copilot Chat, run:
 
 ```sh
-/tmp/react-native-copilot-agent/install.sh --global
+installer=$(curl -fsSL https://raw.githubusercontent.com/HtSpChakradharCholleti/react-native-copilot-agent/main/install.sh) &&
+  printf '%s\n' "$installer" | sh -s -- --fetch --global
 ```
 
-This installs the custom agent in `~/.copilot/agents/` and its vendored skills in `~/.copilot/skills/`. Use `--force` to replace existing files.
+This installs the custom agent in `~/.copilot/agents/` and its vendored skills in `~/.copilot/skills/`. The temporary clone is removed when the command exits. Add `--force` to the installer command to replace existing files.
 
 To install it only in one repository, use the project-specific method above. The agent can read skills from either installation location.
 
 ### Remove the global installation
 
-This removes React Native Helper and its vendored skills from `~/.copilot`. If you installed with `--force` and replaced files that were already there, restore those files from your backup before running this command.
+This removes React Native Helper and its vendored skills from `~/.copilot`, including any changes you made to those files. If you installed with `--force` and replaced files that were already there, restore those files from your backup after running this command.
 
 ```sh
-/tmp/react-native-copilot-agent/install.sh --uninstall --global
+installer=$(curl -fsSL https://raw.githubusercontent.com/HtSpChakradharCholleti/react-native-copilot-agent/main/install.sh) &&
+  printf '%s\n' "$installer" | sh -s -- --fetch --uninstall --global
 ```
 
 ## Use

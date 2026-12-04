@@ -2,17 +2,19 @@
 set -eu
 
 usage() {
-  printf 'Usage: %s [--global] [--force] | %s --uninstall --global\n' "$0" "$0" >&2
+  printf 'Usage: %s [--fetch] [--global] [--force] | %s [--fetch] --uninstall --global\n' "$0" "$0" >&2
 }
 
 force=0
 global_install=0
 uninstall=0
+fetch=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --force) force=1 ;;
     --global) global_install=1 ;;
     --uninstall) uninstall=1 ;;
+    --fetch) fetch=1 ;;
     *)
       usage
       exit 2
@@ -26,7 +28,14 @@ if [ "$uninstall" -eq 1 ] && { [ "$global_install" -ne 1 ] || [ "$force" -eq 1 ]
   exit 2
 fi
 
-source_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)
+if [ "$fetch" -eq 1 ]; then
+  tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/react-native-copilot-agent.XXXXXXXX")
+  trap 'rm -rf "$tmp_dir"' 0
+  git clone --depth 1 https://github.com/HtSpChakradharCholleti/react-native-copilot-agent.git "$tmp_dir/repo"
+  source_dir="$tmp_dir/repo"
+else
+  source_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)
+fi
 agent_source="$source_dir/.github/agents/react-native-helper.agent.md"
 skills_source="$source_dir/.github/skills"
 if [ "$global_install" -eq 1 ]; then
